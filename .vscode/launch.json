@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "V1Application",
+            "request": "launch",
+            "mainClass": "com.SaludPlus.v_1.V1Application",
+            "projectName": "v_1"
+        },
+        {
+            "type": "java",
+            "name": "MedicoServiceApplication",
+            "request": "launch",
+            "mainClass": "com.saludplus.medicoservice.MedicoServiceApplication",
+            "projectName": "medico-service"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-CitaServiceApplication<cita-service>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.saludplus.citaservice.CitaServiceApplication",
+            "projectName": "cita-service",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+ALTER TABLE medicos ADD COLUMN telefono VARCHAR(255);
+ALTER TABLE medicos ADD COLUMN correo VARCHAR(255);

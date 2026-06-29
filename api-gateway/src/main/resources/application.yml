@@ -1,0 +1,73 @@
+server:
+  port: ${PORT:9090}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: medico_route
+          uri: lb://medico-service
+          predicates:
+            - Path=/api/medicos/**,/api/v2/medicos/**
+        - id: cita_route
+          uri: lb://cita-service
+          predicates:
+            - Path=/api/citas/**
+        - id: medico_route_swagger
+          uri: lb://medico-service
+          predicates:
+            - Path=/medico-service/api/**
+          filters:
+            - RewritePath=/medico-service/(?<segment>.*), /$\{segment}
+        - id: cita_route_swagger
+          uri: lb://cita-service
+          predicates:
+            - Path=/cita-service/api/**
+          filters:
+            - RewritePath=/cita-service/(?<segment>.*), /$\{segment}
+        - id: paciente_route_swagger
+          uri: http://localhost:8080
+          predicates:
+            - Path=/paciente-service/api/**,/paciente-service/auth/**
+          filters:
+            - RewritePath=/paciente-service/(?<segment>.*), /$\{segment}
+        - id: medico_docs
+          uri: lb://medico-service
+          predicates:
+            - Path=/medico-service/v3/api-docs
+          filters:
+            - RewritePath=/medico-service/v3/api-docs, /v3/api-docs
+        - id: cita_docs
+          uri: lb://cita-service
+          predicates:
+            - Path=/cita-service/v3/api-docs
+          filters:
+            - RewritePath=/cita-service/v3/api-docs, /v3/api-docs
+        - id: paciente_route
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/pacientes/**,/auth/**
+        - id: paciente_docs
+          uri: http://localhost:8080
+          predicates:
+            - Path=/paciente-service/v3/api-docs
+          filters:
+            - RewritePath=/paciente-service/v3/api-docs, /v3/api-docs
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
+springdoc:
+  swagger-ui:
+    path: /doc/swagger-ui.html
+    urls:
+      - name: medico-service
+        url: /medico-service/v3/api-docs
+      - name: cita-service
+        url: /cita-service/v3/api-docs
+      - name: paciente-service
+        url: /paciente-service/v3/api-docs
